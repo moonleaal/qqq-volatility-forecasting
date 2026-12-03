@@ -1,25 +1,34 @@
 # Volatilidad a 5 días del QQQ con redes neuronales
 
-Predicción de la volatilidad realizada anualizada de los próximos 5 días hábiles.
+El modelo recibe 60 días hábiles (11 variables por día) y predice la volatilidad
+anualizada de los siguientes 5 días hábiles.
 
-## Datos
-Histórico diario del QQQ de Nasdaq (nasdaq.com), nov 2016 a nov 2026: `HistoricalData_1795464243627.csv`.
-
-## Ejecución
+## Instalación (Python 3.12 o superior)
 ```bash
-python -m venv .venv && source .venv/bin/activate
+git clone https://github.com/moonleaal/qqq-volatility-forecasting
+cd qqq-volatility-forecasting
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+## Demostración
+```bash
+python demo.py 
+python demo.py --fecha 2025-04-02   # ejemplo donde el modelo falla
+```
+
+## Reproducir el resultado principal
+```bash
+python entrenar_v1.py
+```
+(LSTM: QLIKE 0.358, RMSE 0.091, MAE 0.063; HAR-RV: QLIKE 0.410).
+
+## Experimentos completos
+```bash
 jupyter nbconvert --to notebook --execute --inplace volatilidad_qqq.ipynb
 ```
-En Colab: subir el notebook y el CSV, correr `!pip install arch` y ejecutar todo.
-Tarda unos minutos en CPU.
 
-## Resultados en prueba (2024 en adelante)
-| Modelo | QLIKE | RMSE | MAE |
-|---|---|---|---|
-| LSTM log (final) | 0.358 | 0.091 | 0.063 |
-| LSTM base | 0.387 | 0.088 | 0.058 |
-| GARCH(1,1) | 0.403 | 0.099 | 0.066 |
-| HAR-RV | 0.410 | 0.100 | 0.070 |
-
-Tablas y figuras completas en `resultados/`. Semillas fijas (0 a 4); puede haber diferencias pequeñas entre versiones.
+## Datos
+Histórico diario del QQQ de Nasdaq (nasdaq.com), nov 2016 a nov 2026.
+Semillas fijas (0 a 4); puede haber diferencias pequeñas entre equipos.
